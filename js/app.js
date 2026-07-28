@@ -69,22 +69,37 @@ function handleClick(evt) {
 	const idx = Array.from(squareEls).indexOf(sq);
 	if (idx === -1) return;
 	if (board[idx] || winner) return;
-	board[idx] = turn;
 
+	placeMove(idx);
+	getWinner();
+	getTie();
+	switchPlayer();
+	render();
+}
+
+function placeMove(idx) {
+	board[idx] = turn;
+}
+
+function getWinner() {
 	winningCombos.forEach(combo => {
 		const [a, b, c] = combo;
 		if (board[a] && board[a] === board[b] && board[a] === board[c]) {
 			winner = board[a];
 		}
 	});
+}
 
+function getTie() {
 	if (!winner && board.every(cell => cell)) {
 		tie = true;
 	}
+}
 
-	if (!winner) turn = turn === 'X' ? 'O' : 'X';
-
-	render();
+function switchPlayer() {
+	if (!winner) {
+		turn = turn === 'X' ? 'O' : 'X';
+	}
 }
 
 squareEls.forEach(sq => sq.addEventListener('click', handleClick));
