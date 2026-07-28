@@ -23,8 +23,14 @@ const winningCombos = [
 
 
 /*------------------------ Cached Element References ------------------------*/
+let resetBtnEl = document.getElementById('reset');
 
-
+if (!resetBtnEl) {
+	resetBtnEl = document.createElement('button');
+	resetBtnEl.id = 'reset';
+	resetBtnEl.textContent = 'Reset';
+	document.body.appendChild(resetBtnEl);
+}
 
 /*-------------------------------- Functions --------------------------------*/
 
@@ -66,9 +72,15 @@ function placePiece(index) {
 }
 
 function checkForWinner() {
-
-
+	winningCombos.forEach(combo => {
+		const [a, b, c] = combo;
+		if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+			winner = board[a];
+		}
+	});
 }
+
+
 
 
 /*----------------------------- Event Listeners -----------------------------*/
@@ -80,38 +92,25 @@ function handleClick(evt) {
 	if (board[squareIndex] || winner) return;
 
 	placePiece(squareIndex);
-	getWinner();
-	getTie();
-	switchPlayer();
+	checkForWinner();
+	checkForTie();
+	switchPlayerTurn();
 	render();
 }
-
-function placeMove(idx) {
-	board[idx] = turn;
-}
-
-function getWinner() {
-	winningCombos.forEach(combo => {
-		const [a, b, c] = combo;
-		if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-			winner = board[a];
-		}
-	});
-}
-
-function getTie() {
-	if (!winner && board.every(cell => cell)) {
+function checkForTie() {
+	if (winner) return;
+	if (board.every(cell => cell)) {
 		tie = true;
 	}
+	console.log('tie', tie);
 }
 
-function switchPlayer() {
-	if (!winner) {
-		turn = turn === 'X' ? 'O' : 'X';
-	}
+function switchPlayerTurn() {
+	if (winner) return;
+	turn = turn === 'X' ? 'O' : 'X';
+	console.log('turn', turn);
 }
 
 squareEls.forEach(sq => sq.addEventListener('click', handleClick));
+if (resetBtnEl) resetBtnEl.addEventListener('click', init);
 init();
-
-
