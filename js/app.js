@@ -60,17 +60,26 @@ function init() {
 	render();
 }
 
+function placePiece(index) {
+	board[index] = turn;
+	console.log(board);
+}
+
+function checkForWinner() {
+
+
+}
 
 
 /*----------------------------- Event Listeners -----------------------------*/
 
 function handleClick(evt) {
 	const sq = evt.target;
-	const idx = Array.from(squareEls).indexOf(sq);
-	if (idx === -1) return;
-	if (board[idx] || winner) return;
+	const squareIndex = Array.from(squareEls).indexOf(sq);
+	if (squareIndex === -1) return;
+	if (board[squareIndex] || winner) return;
 
-	placeMove(idx);
+	placePiece(squareIndex);
 	getWinner();
 	getTie();
 	switchPlayer();
